@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wildcat-dam",
+  "main": "src/index.ts",
+  "build": { "command": "node scripts/build-studio.mjs", "watch_dir": "studio" },
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "connect": [{ "protocol": "tcp", "address": "127.0.0.1", "port": 5020 }],
+  "vars": { "CLIENT_IPS": "127.0.0.1,::1" },
+  "durable_objects": {
+    "bindings": [{ "name": "PLCS", "class_name": "SimulatedPLC" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SimulatedPLC"] }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "rules": [{ "type": "Text", "globs": ["**/*.yaml"], "fallthrough": true }]
+}

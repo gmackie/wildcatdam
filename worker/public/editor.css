@@ -1,0 +1,119 @@
+nav, main, .intro > div:first-child { min-width: 0 }
+h1, #description, #units button, #map-unit { overflow-wrap: anywhere }
+.actions { flex-shrink: 0 }
+#description[hidden] + #cycle-status[hidden] + .card { margin-top: 20px }
+#cycle-status { display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 13px; margin: 14px 0 18px }
+#cycle-status strong { font-weight: 550; color: var(--ink) }
+#phase-track { display: flex; gap: 3px; height: 6px; overflow: hidden; border-radius: 3px; flex: 1 }
+#phase-track span { min-width: 3px; background: #d5deec }
+#phase-track .current { background: var(--blue) }
+#new-scenario { color: var(--blue); width: 100%; margin-bottom: 14px; min-height: 40px }
+#units { grid-template-columns: minmax(0,1fr); overflow-y: auto; max-height: calc(100vh - 250px) }
+#units span:first-child { flex-shrink: 0 }
+#units .category { padding: 15px 12px 7px; color: var(--muted); font-size: 12px; font-weight: 600 }
+.metadata { flex-wrap: wrap; gap: 10px }
+.metadata button, #close-editor, #delete, .phase button {
+  background: transparent; min-height: 28px; padding: 3px; color: var(--blue);
+  border: 0; box-shadow: none; font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.metadata button { gap: 4px }
+.metadata button svg { width: 14px }
+#controller { font-weight: 600; color: #116157; background: #d9f4ef; padding: 2px 6px; border-radius: 5px }
+#fault { background: #ffebea; color: #942020; padding: 10px 14px; margin: 14px 0; border-radius: 8px; overflow-wrap: anywhere }
+#editor { padding: 0; max-height: 92dvh; width: min(94vw, 610px) }
+#scenario-form { display: flex; flex-direction: column; max-height: 92dvh; align-items: stretch; gap: 0 }
+.editor-head, .editor-footer, .cycle-footer {
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+}
+.editor-head { padding: 17px 24px; border-bottom: 1px solid var(--border) }
+.editor-head h2 { font-size: 21px }
+#close-editor { color: var(--muted); width: 30px; font-size: 16px }
+.editor-content { overflow-y: auto; padding: 21px 24px; display: grid; gap: 17px; overscroll-behavior: contain }
+#editor h3, #editor legend, #editor label, #editor summary { font-weight: 550; font-size: 14px }
+#editor h3 { margin: 0 0 11px; font-size: 16px }
+#editor fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+#editor legend { padding: 0; margin-bottom: 8px }
+#editor label { display: block; min-width: 0 }
+#editor label > span:not(#cycle-label) { color: var(--muted); font-weight: 400 }
+#editor input:not([type=radio],[type=checkbox]), #editor textarea {
+  width: 100%; text-align: left; display: block; margin-top: 5px; color: var(--ink); padding: 8px 10px;
+  border: 1px solid #cad6e5; font: 400 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  border-radius: 7px; background: white; resize: vertical;
+}
+#editor input:disabled { opacity: .58; background: #eef2f7 }
+#editor input[type=checkbox] { width: 17px; height: 17px; appearance: auto; accent-color: var(--blue); margin: 0; cursor: pointer }
+#models { display: grid; gap: 9px; grid-template-columns: repeat(3, minmax(0,1fr)) }
+#models label {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 0;
+  cursor: pointer; border-radius: 9px; border: 1px solid var(--border); position: relative;
+}
+#models label:has(:checked) { color: var(--blue); border-color: var(--blue); background: #edf3ff }
+#models label:has(:focus-visible) { outline: 3px solid #7194ee; outline-offset: 2px }
+#models input { opacity: 0; position: absolute; inset: 0; width: 100%; margin: 0; cursor: pointer }
+#models svg { width: 21px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.identity, .editor-grid { display: grid; gap: 13px 17px; grid-template-columns: repeat(2, minmax(0,1fr)) }
+.identity { grid-template-columns: minmax(0,1fr) 138px }
+.editor-content section { border-top: 1px solid var(--border); padding-top: 16px }
+#editor .check { display: flex; align-items: center; gap: 9px; cursor: pointer }
+#environment .check { margin-top: 15px }
+#schedule { padding: 15px; border-radius: 8px; background: #f4f7fc; margin-top: 12px }
+#cycle-bar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 14px }
+#cycle-bar span, .phase b::before { background: var(--phase); min-width: 3px }
+.phase { display: grid; align-items: center; gap: 9px; grid-template-columns: 55px 1fr 1fr 30px; margin-top: 6px }
+.phase b { font: 13px var(--mono) }
+.phase b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px }
+#editor .phase input[type=number] { margin-top: 0 }
+.phase button { color: var(--muted) }
+.headings, #duration, #editor-note { font-size: 13px; color: var(--muted) }
+.cycle-footer { margin-top: 14px }
+#add-phase { color: var(--blue); font-size: 13px; padding-inline: 10px }
+#extra-values { border-bottom: 1px solid var(--border) }
+#editor details { border-top: 1px solid var(--border) }
+#editor summary { cursor: pointer; padding: 13px 0; font-size: 15px }
+details .editor-grid { margin-bottom: 17px }
+#editor-note { margin: 0 }
+#reset-warning { margin: 0; padding: 10px 20px; background: #fff6e0; color: #764207; font-size: 13px }
+#editor details p { font-size: 13px; margin: 0 0 12px }
+#program-help, #program-size { color: var(--muted); font-size: 13px; margin: 8px 0 0 }
+#program-size { text-align: right; margin-top: 4px }
+#editor #pin-map { border-top: 0; font-size: 13px; margin-bottom: 7px }
+#editor #pin-map summary { color: var(--blue); padding: 8px 0; font-size: 14px }
+#pin-map dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin: 8px 0 0; font: 12px/1.4 var(--mono) }
+#pin-map dt { color: var(--blue) }
+#pin-map dd { margin: 0; overflow-wrap: anywhere }
+.program-head { display: flex; align-items: center; justify-content: space-between }
+#example { min-height: 30px; font-size: 13px; padding: 0 9px }
+#editor #program { font: 13px/1.5 var(--mono); background: #f4f7fc; tab-size: 2; min-height: 160px; max-height: 50dvh }
+#program:invalid + #program-size { color: #a02627 }
+#editor-error { padding: 11px 24px; color: #a02627; background: #fff1f0; margin: 0; font-size: 14px; overflow-wrap: anywhere; max-height: 20dvh; overflow-y: auto; white-space: pre-wrap }
+.editor-footer { padding: 15px 24px; border-top: 1px solid var(--border); justify-content: flex-end }
+#delete { color: #b2302f; margin-right: auto }
+#delete:hover { background: #ffefeb }
+@media (max-width: 1050px) {
+  .layout { grid-template-columns: minmax(0,1fr) }
+  nav { display: flex; gap: 10px }
+  #picker { min-width: 0 }
+  #new-scenario { flex-shrink: 0; order: 1; width: auto; margin: 0 }
+}
+@media (max-width: 540px) {
+  #cycle-status { display: grid; grid-template-columns: 1fr auto; gap: 8px }
+  #phase-track { grid-row: 2; grid-column: 1 / -1 }
+  #editor { width: 100%; max-width: 100%; max-height: 100dvh; margin: auto 0 0; border-radius: 15px 15px 0 0 }
+  #scenario-form { max-height: 98dvh }
+  .editor-content, .editor-head, .editor-footer { padding: 15px 16px }
+  #models label { flex-direction: column; gap: 5px; font-size: 13px }
+  .identity { grid-template-columns: minmax(0,1fr) 110px }
+  .editor-grid, .identity { gap: 12px }
+  #schedule { padding: 10px }
+  #editor input:not([type=radio],[type=checkbox]), #editor textarea { font-size: 16px }
+  #pin-map .editor-grid { grid-template-columns: minmax(0,1fr) }
+  .phase { gap: 6px; grid-template-columns: 43px 1fr 1fr 26px }
+  .editor-footer { gap: 6px; padding-bottom: max(15px, env(safe-area-inset-bottom)) }
+  .metadata { gap: 5px 9px }
+  #editor .editor-grid label { font-size: 13px }
+}
+@media (max-width: 355px) {
+  .editor-footer { flex-wrap: wrap }
+  #delete { width: 100% }
+  #models label { font-size: 12px }
+}

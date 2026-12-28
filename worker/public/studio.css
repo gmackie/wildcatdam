@@ -1,0 +1,138 @@
+#open-studio { margin: 12px 8px 6px 0; font-size: 13px; color: var(--blue) }
+#program-language { font-size: 13px; color: var(--muted) }
+#editor #program:read-only { color: var(--muted) }
+body:has(#studio[open]) { overflow: hidden }
+#studio {
+  padding: 0; width: min(1540px,96vw); max-width: 100%; height: min(96dvh,1100px); max-height: 100dvh;
+  box-shadow: 0 20px 100px #101c4038; overscroll-behavior: contain;
+}
+#studio p { margin: 0 }
+.studio-frame, .studio-work, #watch-panel { display: flex; flex-direction: column; min-height: 0; min-width: 0 }
+.studio-frame { height: 100% }
+.studio-head, .studio-identity, #studio-controls, .studio-bar, .languages, .studio-actions, #st-tools,
+#ld-tools, #generated-tools, .watch-head, .watch-filters, .studio-foot {
+  display: flex; align-items: center; gap: 8px; flex: none;
+}
+.studio-head, .studio-bar { padding: 13px 20px; border-bottom: 1px solid var(--border) }
+.studio-identity { min-width: 0; gap: 12px; margin-right: auto }
+.studio-identity > div { min-width: 0 }
+#studio-title { line-height: 1.25; font-size: 18px }
+#studio-unit { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.studio-frame button { white-space: nowrap }
+.studio-head button, .studio-bar button { min-height: 33px; font-size: 13px; padding: 0 12px }
+#studio-close, #hide-watch, .watch-head button, #st-tools button, #ld-tools button, #generated-tools button,
+.watch-pin, .watch-name {
+  border: 0; box-shadow: none; background: transparent; min-height: 28px; color: var(--muted); padding: 0 8px;
+}
+#studio-close { margin-left: 8px; font-size: 17px }
+#studio-controls { font-size: 13px; margin-left: 12px }
+#studio-state { color: var(--muted); font-weight: 550 }
+#studio-state:before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: currentColor;
+}
+#studio-state[data-status=running] { color: #008560 }
+#studio-state[data-status=faulted], #studio-state[data-status=offline] { color: #a32921 }
+#scan-count { font: 12px var(--mono); margin-right: 9px }
+#studio-run { color: var(--blue); min-width: 69px }
+#studio-reset { padding: 0 8px }
+.studio-bar { background: #f5f8fc; padding-block: 10px; flex-wrap: wrap }
+.languages { padding: 3px; border-radius: 9px; background: #e5ebf4; gap: 1px }
+.languages button { color: #435670; background: transparent; border: 0; min-height: 29px; box-shadow: none; border-radius: 6px }
+.languages [aria-pressed=true] { background: white; color: var(--blue); box-shadow: 0 1px 3px #1c386125 }
+.studio-actions { margin-left: auto; flex-wrap: wrap }
+#studio-file { padding: 0 7px; min-height: 33px; width: 65px; font-size: 13px }
+.studio-body { flex: 1; min-height: 340px; position: relative; display: flex; background: white }
+.studio-work { flex: 1 }
+#st-source { flex: 1; min-height: 0; overflow: hidden; isolation: isolate }
+#st-tools, #ld-tools, #generated-tools { padding: 8px 12px; gap: 4px; font-size: 12px; color: var(--muted) }
+#st-tools { border-bottom: 1px solid var(--border) }
+#st-tools span { margin-left: auto }
+#st-tools button, #ld-tools button, #generated-tools button { font-size: 13px; color: var(--blue) }
+#st-undo, #st-redo { font: 19px var(--mono) !important }
+#ld-tools, #generated-tools { border-top: 1px solid var(--border); justify-content: space-between }
+#power-key:before { content: ""; display: inline-block; width: 15px; margin-right: 6px; border-top: 3px solid #008560; vertical-align: 3px }
+#watch-panel { width: clamp(310px,28vw,405px); border-left: 1px solid var(--border); background: white }
+.watch-head { padding: 0 14px; gap: 10px; border-bottom: 1px solid var(--border) }
+.watch-head button { font-size: 14px; border-radius: 0; border-bottom: 2px solid transparent; min-height: 44px }
+.watch-head button[aria-pressed=true] { color: var(--blue); border-color: var(--blue) }
+#hide-watch { margin-left: auto; font-size: 14px }
+.watch-filters { padding: 10px 14px }
+#watch-query, #watch-area {
+  text-align: left; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; min-height: 32px;
+  border: 1px solid #cfd9e6; border-radius: 6px; padding: 5px 8px; box-shadow: none; min-width: 0;
+}
+#watch-query { flex: 1 }
+#watch-list { flex: 1; overflow: auto; overscroll-behavior: contain }
+.watch-row { display: flex; align-items: center; min-height: 51px; border-top: 1px solid #edf0f6; padding: 6px 14px 6px 8px }
+.watch-pin { font-size: 18px; padding: 0; width: 27px; color: #8395ac; flex: none }
+.watch-pin[aria-pressed=true] { color: #bb7500 }
+.watch-info { flex: 1; min-width: 0; padding-left: 4px }
+.watch-name { font: 550 13px/1.5 var(--mono); color: var(--ink); min-height: 0; padding: 0; text-align: left; overflow-wrap: anywhere }
+#studio .watch-name { white-space: normal; display: block; max-width: 100% }
+button.watch-name:hover:enabled { color: var(--blue); text-decoration: underline; background: none }
+.watch-info small { display: block; font: 11px/1.55 var(--mono); letter-spacing: 0 }
+.watch-value {
+  padding: 3px 6px; color: #153e88; border-radius: 4px; font: 600 13px/1.45 var(--mono); text-align: right;
+  overflow-wrap: anywhere; max-width: 42%; max-height: 90px; overflow: auto; margin-left: 5px;
+}
+.watch-value[data-bit=true] { background: #d9f6ed; color: #007957 }
+.watch-value[data-bit=false] { background: #edf1f7; color: var(--muted) }
+.watch-row.changed { animation: watch-change .95s ease-out }
+@keyframes watch-change { from { background: #ffedb7 } to { background: transparent } }
+@media (prefers-reduced-motion: reduce) { .watch-row.changed { animation: none; box-shadow: inset 3px 0 #cc8a16 } }
+#watch-note, .watch-empty { font-size: 12px; color: var(--muted); padding: 12px 16px }
+#watch-note { border-top: 1px solid var(--border) }
+.studio-foot { justify-content: space-between; padding: 10px 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); background: #f7f9fc }
+#studio-dirty { color: #955006; font-weight: 550; flex: none }
+#studio-diagnostic { max-height: 17dvh; overflow-y: auto; background: #ffefef; color: #97221c; padding: 9px 18px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere }
+#studio-diagnostic.ok { color: #08644e; background: #e2f7ef }
+#studio-diagnostic.warning { color: #805017; background: #fff4d6 }
+@media (max-width: 899px) {
+  #studio { width: 100%; height: 100dvh; margin: 0; border-radius: 0 }
+  #watch-panel { position: absolute; inset: 0 0 0 auto; width: min(370px,100%); z-index: 12; box-shadow: -6px 0 24px #13294b26 }
+  .studio-head, .studio-bar { padding: 9px 12px; gap: 7px }
+  .studio-head { flex-wrap: wrap }
+  .studio-identity { flex: 1; gap: 8px }
+  #studio-controls { margin-left: 0 }
+}
+@media (max-width: 625px) {
+  .studio-head, .studio-bar { padding: 7px 10px }
+  .studio-identity > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px }
+  #studio-title { font-size: 16px; flex: none }
+  .studio-identity img { width: 25px; height: 25px }
+  #studio-controls { width: 100%; order: 2; gap: 6px }
+  #scan-count { margin-right: auto; font-size: 11px }
+  .studio-head button, .studio-bar button { padding: 0 9px; font-size: 12px }
+  #studio-run { min-width: 54px }
+  .studio-actions { width: 100%; gap: 6px }
+  #studio-file { width: 56px; font-size: 12px }
+  #studio-save, #show-watch { margin-left: auto }
+  #st-tools span { display: none }
+  .studio-foot { padding: 7px 10px; flex-wrap: wrap; gap: 4px }
+  #ld-tools, #generated-tools { padding: 4px 8px }
+  #ld-tools button, #generated-tools button, #power-key { font-size: 11px }
+}
+@media (min-width: 370px) and (max-width: 625px) {
+  .studio-bar:has(#studio-sessions:not([hidden])) .studio-actions { display: contents }
+}
+@media (max-width: 405px) {
+  #studio-check svg { display: none }
+  .studio-bar button { padding-inline: 7px }
+}
+#studio-state[data-status=stopped] { color: #986100 }
+#debug-banner, #debug-bar {
+  background: #fff7df; border-bottom: 1px solid #f1ddaf; color: #805017;
+  font-size: 13px; padding: 8px 18px;
+}
+#debug-banner { border: 1px solid #f1ddaf; border-radius: 8px; margin-bottom: 14px }
+#debug-bar { display: flex; flex-wrap: wrap; gap: 5px 10px; align-items: center }
+#debug-summary { flex: 1 1 22em; font-weight: 550; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 4.5em; overflow: auto }
+#debug-bar button { font-size: 12px; min-height: 26px; padding: 0 9px; border-color: #edcf8a; color: #805017 }
+#studio-controls { flex-wrap: wrap }
+@media (max-width: 625px) {
+  #studio-controls { gap: 4px }
+  #studio-controls button { padding-inline: 6px }
+  #studio-controls #studio-run { min-width: 0 }
+  #debug-bar { padding: 5px 10px; font-size: 12px; gap: 5px }
+  #debug-bar button { padding: 0 5px }
+}

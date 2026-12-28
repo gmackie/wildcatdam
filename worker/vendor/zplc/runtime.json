@@ -1,0 +1,17 @@
+{
+  "file": "runtime.wasm",
+  "bytes": 134837,
+  "sha256": "596cd0613e599aa7bb351980830bb332182c9aec909d973c95ea1e2823af0361",
+  "commit": "b247238e3268c487fd42b1ac9d563a7236ba71b1",
+  "dirty": false,
+  "version": "2.0.1",
+  "toolchain": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "compilerCoreSha256": "927f98cb4cf683e9966d446f38eff5d059543b80d81d5d8d435ab515ae41823c",
+  "compilerSha256": "4fa4ba6fcab7dacfedab6d8512f9e0f58627d26b2a9df25395dc21ded25ef0a4",
+  "debug": {
+    "contextBytes": 1156,
+    "runCharge": 56,
+    "maxBreakpoints": 16,
+    "maxForces": 8
+  }
+}
