@@ -38,3 +38,9 @@ htmlcov/
 # Wireshark captures
 docker/captures/*
 !docker/captures/.gitkeep
+
+# Cloudflare Worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars*
+worker/public/st-editor.js

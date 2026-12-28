@@ -1,2 +1,4 @@
 *.sh text eol=lf
 *.conf text eol=lf
+worker/vendor/zplc/compiler.js text eol=lf linguist-generated=true
+worker/vendor/zplc/runtime.wasm binary
