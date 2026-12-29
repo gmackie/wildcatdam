@@ -1,0 +1,219 @@
+.ld {
+  --ld-live: #008560;
+  --ld-wire: #6b809c;
+  --ld-cell: 171px;
+  --ld-height: 84px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  color: var(--ink);
+  background: white;
+}
+.ld-tools, .ld-heading, .ld-fields, .ld-relays, .ld-relays > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ld-tools {
+  padding: 9px 12px;
+  flex: none;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+.ld-tools button, .ld-inspector button, .ld-inspector input, .ld-inspector select {
+  min-height: 31px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font: 500 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+.ld-tools button { flex: none; color: var(--blue) }
+.ld-tools button:nth-child(-n+2) { color: var(--ink); font: 18px/1 var(--mono); padding: 0 7px }
+.ld-tools button:nth-child(2) { margin-right: 5px }
+.ld-tools button:last-child { margin-left: auto }
+.ld-canvas {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(#dfe7f2 .85px, transparent 1px) 0 0 / 15px 15px #f9fbff;
+}
+.ld-sheet { width: max-content; min-width: 100%; padding: 15px 16px 26px 0 }
+.ld-rung { display: flex; align-items: stretch }
+.ld-gutter { display: flex; align-items: center; flex-direction: column; flex: none }
+.ld-rung.ld-stopped { background: #fff2c8; box-shadow: inset 3px 0 #c98200 }
+.ld-rung.ld-stopped .ld-marker { background: #ffdd8b; color: #714300; font-weight: bold }
+.ld-rung.ld-stopped.watch-stop { background: #f3edff; box-shadow: inset 3px 0 #7945be }
+.ld-rung.ld-stopped.watch-stop .ld-marker { background: #eae0ff; color: #572794 }
+.ld-breakpoint {
+  width: 30px; min-height: 30px; padding: 0; border: none; background: transparent; box-shadow: none;
+}
+.ld-breakpoint::before {
+  content: ""; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #8594ac;
+}
+.ld-breakpoint:enabled:hover::before { border-color: #bc253a; background: #ffdce0 }
+.ld .ld-breakpoint[aria-pressed=true]::before {
+  background: #c92743; border-color: #a51c33; box-shadow: 0 0 0 2px #fddfe4;
+}
+.ld .ld-breakpoint.is-conditional::before {
+  background: #7945be; border-color: #62319d; box-shadow: 0 0 0 2px #eae0ff; border-radius: 2px; transform: rotate(45deg);
+}
+.ld-marker, .ld-direct, .ld-contact, .ld-coil {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.ld-marker {
+  flex: none;
+  min-height: 0;
+  width: 30px;
+  height: 25px;
+  margin: 7px;
+  border-radius: 5px;
+}
+.ld-selected .ld-marker { background: #deebff; color: var(--blue); font-weight: bold }
+.ld-circuit {
+  flex: 1;
+  min-width: 0;
+  width: calc((var(--ld-columns) + 1) * var(--ld-cell) + 48px);
+  padding-block: 11px;
+  border-inline: 3px solid #536989;
+}
+.ld-rung + .ld-rung .ld-circuit { border-top: 1px dashed #d7e1ef }
+.ld-rung[data-powered] .ld-circuit { border-left-color: var(--ld-live) }
+.ld-rung[data-powered="true"] .ld-marker { box-shadow: inset 0 -3px var(--ld-live) }
+.ld-comment {
+  margin: 0 12px 5px;
+  line-height: 18px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ld-body, .ld-path { display: flex; align-items: flex-start }
+.ld-lines { flex: 1 }
+.ld-path { position: relative; align-items: center; height: var(--ld-height) }
+.ld-path:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  height: 100%;
+  width: 2px;
+  background: var(--ld-wire);
+  z-index: 1;
+}
+.ld-path.ld-joined::before { background: var(--ld-live) }
+.ld-contact, .ld-coil {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr 30px 1fr;
+  gap: 0;
+  width: var(--ld-cell);
+  height: var(--ld-height);
+  color: var(--ink);
+}
+.ld-contact:hover:enabled, .ld-coil:hover:enabled { background: #eff5ff }
+.ld-circuit [aria-pressed=true] {
+  background-color: #eaf1ff;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px #6494ef;
+}
+.ld-contact:focus-visible, .ld-coil:focus-visible { outline-offset: -3px }
+.ld-contact::before, .ld-coil::before, .ld-contact::after, .ld-coil::after, .ld-path::after {
+  content: "";
+  background: var(--ld-wire);
+  height: 2px;
+  grid-row: 2;
+  grid-column: 1;
+}
+.ld-contact::after, .ld-coil::after { grid-column: 3 }
+.ld-path::after { flex: 1 }
+.ld-in::before, .ld [data-powered=true]::after, .ld-path:has(> [data-powered=true]:last-child)::after,
+.ld-path.ld-live:has(.ld-direct)::after { background: var(--ld-live) }
+.ld-name, .ld-sub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-inline: 6px;
+  grid-column: 1 / -1;
+}
+.ld-name { grid-row: 1; font-weight: 600; align-self: end; padding-bottom: 3px }
+.ld-name.ld-long { font-size: 11px; line-height: 12px; padding-bottom: 1px; white-space: normal; overflow-wrap: anywhere; text-wrap: balance }
+.ld-sub { grid-row: 3; align-self: start; color: var(--muted); font-size: 11px; padding-top: 3px }
+.ld-contact:has(.ld-box) .ld-sub { white-space: pre; line-height: 12px; padding-top: 1px }
+.ld-box, .ld-contact svg, .ld-coil svg { grid-row: 2; grid-column: 2 }
+.ld-box {
+  padding: 4px 9px;
+  line-height: 15px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  background: white;
+  font-weight: bold;
+}
+.ld-contact svg, .ld-coil svg {
+  width: 32px;
+  height: 28px;
+  margin-inline: -7px;
+  stroke-width: 2;
+}
+.ld-coil svg { margin-inline: -2px }
+.ld-contact text, .ld-coil text { fill: currentColor; stroke: none; text-anchor: middle; font: bold 14px var(--mono) }
+.ld-contact[data-powered=true], .ld-coil[data-powered=true] { color: var(--ld-live) }
+.ld [data-powered=true] > .ld-box { background: #e0fbef }
+.ld-direct, .ld-direct:hover:enabled {
+  width: var(--ld-cell);
+  height: 100%;
+  padding-bottom: 30px;
+  background: linear-gradient(var(--ld-wire), var(--ld-wire)) center / 100% 2px no-repeat;
+}
+.ld-direct:hover:enabled { background-color: #eff5ff }
+.ld-live .ld-direct { --ld-wire: var(--ld-live); color: var(--ld-live) }
+.ld-inspector {
+  flex: none;
+  max-height: 46%;
+  overflow: auto;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+}
+.ld-inspector input, .ld-inspector select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  background: white;
+  font: 12px var(--mono);
+  color: var(--ink);
+}
+.ld-inspector input:invalid { border-color: #ca4949 }
+.ld-heading { margin-bottom: 9px }
+.ld-heading b { flex: none; font-size: 13px; margin-right: 5px }
+.ld-heading input { flex: 1 }
+.ld-fields, .ld-relays { flex-wrap: wrap; align-items: end }
+.ld-always { align-self: center; font-size: 13px; color: #914817 }
+.ld-fields label { flex: 1 1 120px; min-width: 0; font-size: 12px; color: var(--muted) }
+.ld-fields label > * { margin-top: 4px }
+.ld-fields label:has(select) { flex-basis: 155px }
+.ld-relays:not(:empty) { margin-top: 9px }
+.ld-relays > div { width: 190px }
+.ld-inspector button { flex: none }
+.ld-inspector button[aria-label^="Move"], .ld-inspector button[aria-label="Remove contact"] { font-size: 16px; padding: 2px 7px }
+.ld-inspector button[aria-label^="Remove"] { color: #ad2d29 }
+@media (max-width: 740px) {
+  .ld { --ld-cell: clamp(106px, calc((100vw - 54px) / 3), 152px); --ld-height: 84px }
+  .ld-circuit { width: calc((var(--ld-columns) + 1) * var(--ld-cell)) }
+  .ld-sheet { padding-right: 10px }
+  .ld-name, .ld-sub { font-size: 11px; margin-inline: 2px }
+  .ld-fields label:has(select) { flex-basis: 112px }
+  .ld-tools, .ld-inspector { padding: 9px }
+  .ld-heading { gap: 4px }
+  .ld-marker { margin-inline: 3px }
+  .ld-tools button, .ld-inspector button, .ld-inspector input, .ld-inspector select { min-height: 35px }
+}

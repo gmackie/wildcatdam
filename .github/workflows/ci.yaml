@@ -23,6 +23,38 @@ jobs:
       - name: Run unit tests
         run: python -m pytest tests/
 
+  worker-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check Worker and run protocol and scenario tests
+        working-directory: worker
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run deploy -- --dry-run
+      - name: Compare the local TCP Worker with the Python PLC
+        run: |
+          pip install -r requirements.txt
+          python -m worker.test.smoke -v
+      - name: Exercise the scenario editor in Chromium
+        run: |
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps --only-shell chromium
+          python -m worker.test.editor -v
+
   smoke-test:
     runs-on: ubuntu-24.04
     timeout-minutes: 90

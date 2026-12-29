@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildcat · Modbus simulator</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/editor.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/breakpoints.css">
+  <link rel="stylesheet" href="/sessions.css">
+  <link rel="stylesheet" href="/force.css">
+  <link rel="stylesheet" href="/st-editor.css">
+  <link rel="stylesheet" href="/ladder.css">
+  <link rel="icon" href="/mark.svg">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <img src="/mark.svg" alt="" width="33" height="33">
+      <strong>Wildcat</strong><span class="subtitle">Modbus simulator</span>
+      <span id="status" role="status">Connecting</span>
+      <button id="show-map" disabled>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10m-7-5h18"/></svg>
+        Register map
+      </button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav>
+      <h2>Scenarios</h2>
+      <button id="new-scenario" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>New scenario
+      </button>
+      <div id="units"></div>
+      <select id="picker" aria-label="Choose scenario"></select>
+    </nav>
+    <main>
+      <p id="error" role="alert" hidden></p>
+      <section id="panel" hidden>
+        <div class="intro">
+          <div>
+            <div class="metadata">
+              <b id="unit"></b><span id="mode"></span><time></time>
+              <span id="controller" hidden>ZPLC</span>
+              <button id="studio-button">
+                <svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>PLC Studio
+              </button>
+              <button id="edit" hidden>
+                <svg viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1Zm9-9 5 5"/></svg>Edit
+              </button>
+              <button id="duplicate">
+                <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg>Duplicate
+              </button>
+            </div>
+            <h1></h1>
+          </div>
+          <div class="actions">
+            <button id="run" class="primary">
+              <svg viewBox="0 0 24 24"><path id="play-icon" stroke-width="3.5"/></svg><span></span>
+            </button>
+            <button id="step" title="Advance one second while paused">
+              <svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zm14 0v14"/></svg>Step
+            </button>
+            <button id="reset" title="Return to the paused starting state">
+              <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .7 6M4 4v6h6"/></svg>Reset
+            </button>
+          </div>
+        </div>
+        <p id="fault" role="alert" hidden></p>
+        <p id="debug-banner" hidden></p>
+        <p id="description"></p>
+        <div id="cycle-status" hidden>
+          <strong></strong><div id="phase-track" aria-hidden="true"></div><span></span>
+        </div>
+        <div class="card">
+          <div class="telemetry">
+            <div class="plot">
+              <div id="metrics"></div>
+              <div id="chart"></div>
+            </div>
+            <div id="plant"></div>
+          </div>
+          <div id="signals"></div>
+        </div>
+        <div class="cards">
+          <section class="card"><h2>Coils <small>FC 01 / 05</small></h2><div id="coils"></div></section>
+          <section class="card"><h2>Holding registers <small>FC 03 / 06</small></h2><div id="registers"></div></section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="map">
+    <form method="dialog"><h2>Register map</h2><button aria-label="Close">✕</button></form>
+    <p id="map-unit"></p>
+    <table><thead><tr><th>Table</th><th>Address</th><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="scenario-form">
+      <div class="editor-head">
+        <h2 id="editor-title">New scenario</h2>
+        <button type="button" id="close-editor" aria-label="Close editor">✕</button>
+      </div>
+      <div class="editor-content">
+        <fieldset>
+          <legend>Process model</legend>
+          <div id="models">
+            <label><input name="model" type="radio" value="dam" checked>
+              <svg viewBox="0 0 24 24"><path d="M2 7h20M5 7 3 16m16-9 2 9M9 7l-1 9m7-9 1 9M2 20q2-2 5 0t5 0 5 0 5 0M6 7V3h12v4"/></svg>
+              Dam</label>
+            <label><input name="model" type="radio" value="cooler">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M8 4l4 3 4-3M8 20l4-3 4 3M4 11l4-1-1-4m10 12-1-4 4-1M4 13l4 1-1 4m10-12-1 4 4 1"/></svg>
+              Cold storage</label>
+            <label><input name="model" type="radio" value="filler">
+              <svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v4l-3 4v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l-3-4V3M7 13h10M7 17h10"/></svg>
+              Bottling line</label>
+          </div>
+        </fieldset>
+        <div class="identity">
+          <label>Scenario name<input id="scenario-name" type="text" required maxlength="80" autofocus></label>
+          <label>Modbus unit ID<input id="scenario-unit" type="number" required min="1" max="247"></label>
+        </div>
+        <label>Description <span>(optional)</span>
+          <textarea id="scenario-description" rows="2" maxlength="500"></textarea>
+        </label>
+        <section>
+          <label class="check"><input type="checkbox" id="zplc" aria-controls="program-editor">Use ZPLC controller</label>
+          <div id="program-editor" hidden>
+            <p id="program-help">Saving compiles your program. Each simulated second, it reads the inputs and sets the outputs before the process advances.</p>
+            <button type="button" id="open-studio">
+              <svg viewBox="0 0 24 24"><path d="M4 3v18M20 3v18M4 8h5m0-3v6m3-6v6m0-3h8M4 16h7m2-3a3 3 0 0 0 0 6m3-6a3 3 0 0 1 0 6m2-3h2"/></svg>
+              Open PLC Studio
+            </button>
+            <span id="program-language">Structured Text or ladder logic</span>
+            <details id="pin-map">
+              <summary>Controller I/O map</summary>
+              <div class="editor-grid">
+                <div><strong>Inputs</strong><dl id="pin-inputs"></dl></div>
+                <div><strong>Outputs</strong><dl id="pin-outputs"></dl></div>
+              </div>
+            </details>
+            <div class="program-head">
+              <label for="program" id="program-label">Structured Text</label>
+              <button id="example" type="button">Restore example</button>
+            </div>
+            <textarea id="program" rows="18" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off"
+                      aria-describedby="program-help program-size" required disabled></textarea>
+            <div id="program-size"></div>
+          </div>
+        </section>
+        <section>
+          <h3>Starting conditions</h3>
+          <div id="conditions" class="editor-grid"></div>
+          <div id="environment">
+            <label class="check"><input id="cycle" type="checkbox"><span id="cycle-label"></span></label>
+            <div id="schedule" hidden>
+              <div id="cycle-bar" aria-hidden="true"></div>
+              <div class="phase headings"><span>Phase</span><span>Seconds</span><span id="value-title"></span></div>
+              <div id="phases"></div>
+              <div class="cycle-footer">
+                <button type="button" id="add-phase">+ Add phase</button>
+                <output id="duration"></output>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div id="extra-values"></div>
+        <p id="editor-note"></p>
+      </div>
+      <p role="status" id="reset-warning" hidden>Saving will clear this unit’s history and pause it for everyone.</p>
+      <p role="alert" id="editor-error" hidden></p>
+      <div class="editor-footer">
+        <button type="button" id="delete">Delete scenario</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary" id="save">Create scenario</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="studio" aria-labelledby="studio-title">
+    <div class="studio-frame">
+      <div class="studio-head">
+        <div class="studio-identity">
+          <img src="/mark.svg" alt="" width="32" height="32">
+          <div><h2 id="studio-title">PLC Studio</h2><p id="studio-unit"></p></div>
+        </div>
+        <div id="studio-controls">
+          <span id="studio-state"></span><span id="scan-count"></span>
+          <button id="studio-run"></button>
+          <button id="studio-step" title="Run to the next breakpoint, watchpoint or end of this scan"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zm14 0v14"/></svg>Step</button>
+          <button id="studio-next" hidden>Next line</button>
+          <button id="studio-reset" title="Reset the simulation" aria-label="Reset simulation">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .7 6M4 4v6h6"/></svg>
+          </button>
+        </div>
+        <button id="studio-close" aria-label="Close PLC Studio">✕</button>
+      </div>
+      <div class="studio-bar">
+        <div class="languages" role="group" aria-label="Program language">
+          <button id="st-mode" aria-pressed="true">Structured Text</button>
+          <button id="ld-mode" aria-pressed="false">Ladder logic</button>
+        </div>
+        <button id="show-watch" aria-expanded="true" aria-controls="watch-panel">Variables</button>
+        <div class="studio-actions">
+          <select id="studio-file" aria-label="Program file">
+            <option value="">File</option>
+            <option value="new">New program</option>
+            <option value="example">Load model example</option>
+            <option value="open">Open file…</option>
+            <option value="download">Download</option>
+          </select>
+          <input type="file" id="studio-import" accept=".st,.txt,.json" hidden>
+          <button id="studio-breakpoints" hidden>Breakpoints</button>
+          <button id="studio-sessions" title="Save or restore a debug session" hidden>Sessions</button>
+          <button id="studio-revert" hidden>Revert</button>
+          <button id="studio-check"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Check</button>
+          <button id="studio-save" class="primary">Apply to scenario</button>
+        </div>
+      </div>
+      <div id="debug-bar" hidden>
+        <span id="debug-summary" role="status"></span>
+        <button id="clear-breakpoints">Clear breakpoints</button>
+        <button id="clear-watchpoints">Clear watchpoints</button>
+        <button id="release-all">Release all forces</button>
+      </div>
+      <div class="studio-body">
+        <div class="studio-work">
+          <div id="st-tools">
+            <button id="st-undo" aria-label="Undo" title="Undo">↶</button>
+            <button id="st-redo" aria-label="Redo" title="Redo">↷</button>
+            <button id="st-find">Find and replace</button>
+            <span>Ctrl + Space for suggestions</span>
+          </div>
+          <div id="st-source"></div>
+          <div id="ladder" hidden></div>
+          <div id="ld-tools" hidden>
+            <span id="power-key">Green shows power flow</span>
+            <button id="view-generated">View generated ST</button>
+          </div>
+          <div id="generated-tools" hidden>
+            <button id="diagram-back">Back to diagram</button>
+            <button id="convert-st">Edit as Structured Text</button>
+          </div>
+        </div>
+        <aside id="watch-panel" aria-label="PLC monitor">
+          <div class="watch-head">
+            <button id="watch-tab" aria-pressed="true">Variables</button>
+            <button id="pins-tab" aria-pressed="false">I/O map</button>
+            <button id="hide-watch" aria-label="Hide monitor">✕</button>
+          </div>
+          <div class="watch-filters">
+            <input type="search" id="watch-query" placeholder="Filter variables" aria-label="Filter variables">
+            <select id="watch-area" aria-label="Variable area">
+              <option value="">All areas</option><option value="input">Inputs</option>
+              <option value="output">Outputs</option><option value="local">Local</option>
+              <option value="retain">Retain</option><option value="pinned">Pinned</option>
+            </select>
+          </div>
+          <div id="watch-list"></div>
+          <div id="watch-note"></div>
+        </aside>
+      </div>
+      <div id="studio-diagnostic" role="status" hidden></div>
+      <div class="studio-foot"><span id="studio-message"></span><span id="studio-dirty"></span></div>
+    </div>
+  </dialog>
+</body>
+</html>

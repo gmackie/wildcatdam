@@ -1,0 +1,39 @@
+# Each unit owns a separate set of registers and a simulation clock.
+- unit: 1
+  model: dam
+  name: Wildcat Dam
+  description: Three gates regulate reservoir level under a steady inflow.
+
+- unit: 2
+  model: dam
+  name: Spring runoff
+  description: A surge arrives after 20 seconds, then recedes as the gates drain the reservoir.
+  initial: { water_level: 58 }
+  cycle:
+    point: surge_rate
+    phases:
+      - { seconds: 20, value: 2 }
+      - { seconds: 40, value: 9 }
+      - { seconds: 60, value: 1 }
+
+- unit: 3
+  model: dam
+  name: Dry season
+  description: A full reservoir drains through a long dry spell before a short rain.
+  initial: { water_level: 92 }
+  cycle:
+    point: surge_rate
+    phases:
+      - { seconds: 70, value: 0 }
+      - { seconds: 20, value: 4 }
+
+- unit: 4
+  model: cooler
+  controller: zplc
+  name: Cold storage
+  description: The compressor cycles around the setpoint. Opening the door adds heat.
+
+- unit: 5
+  model: filler
+  name: Bottling line
+  description: The valve fills one bottle at a time. The conveyor advances between fills.

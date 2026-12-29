@@ -1,0 +1,77 @@
+.watch-row:has(.watch-row-actions) {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr) fit-content(31%) auto;
+  padding-right: 10px;
+}
+.watch-row:has(.watch-row-actions) .watch-value { min-width: 0; max-width: none }
+.watch-info small { overflow-wrap: anywhere }
+.watch-row.forced { background: #fff9eb; box-shadow: inset 3px 0 #d18a13 }
+.watch-row.watch-triggered { background: #f3edff; box-shadow: inset 3px 0 #7945be; animation: none }
+.st-editor .st-reading.forced, .ld-name.forced {
+  background: #ffe9ac; color: #804608; border-radius: 4px;
+}
+.watch-override, .watch-change {
+  display: block;
+  color: #895000;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  max-height: 56px;
+  overflow: auto;
+}
+.watch-change { color: #6331a7; font-family: var(--mono); white-space: pre-wrap }
+.watch-row-actions { display: grid; margin-left: 5px }
+.watch-row-actions button {
+  color: var(--blue);
+  font-size: 12px;
+  border: 0;
+  box-shadow: none;
+  padding: 3px 5px;
+  min-height: 29px;
+  background: transparent;
+  border-radius: 5px;
+}
+.watch-row-actions .watch-break[aria-pressed=true] { background: #eae0ff; color: #572794; gap: 5px }
+.watch-break[aria-pressed=true]::before {
+  content: ""; width: 7px; height: 7px; border-radius: 1px; transform: rotate(45deg); background: currentColor;
+}
+.watch-row-actions .watch-release { color: #8b4909 }
+.watch-force[aria-expanded=true] { background: #e7efff }
+.watch-force-form {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 7px;
+  margin: 7px 0 3px;
+  padding: 10px;
+  border-radius: 7px;
+  background: #f1f5fc;
+  font-size: 13px;
+}
+.watch-force-form label, #force-help { grid-column: 1 / -1; overflow-wrap: anywhere }
+.watch-force-form label { font-weight: 550 }
+.watch-force-form input { grid-column: 1 / -1 }
+.watch-force-form input + button { grid-column: 2 }
+#force-value {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  font: 13px var(--mono);
+  text-align: left;
+  border: 1px solid #c3cfe0;
+  background: white;
+  border-radius: 6px;
+}
+.watch-force-form button {
+  min-height: 32px;
+  min-width: 0;
+  padding: 0 9px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+#force-help { font-size: 12px }
+@media (max-width: 899px) {
+  #force-value { font-size: 16px }
+  .watch-row-actions button, #force-value, .watch-force-form button { min-height: 36px }
+}

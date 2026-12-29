@@ -1,0 +1,60 @@
+#sessions-dialog {
+  width: min(96vw, 570px); max-width: 96vw; max-height: 94dvh; overscroll-behavior: contain;
+  padding: 20px 22px; box-shadow: 0 14px 72px #101c4033; font-size: 13px; overflow-wrap: anywhere;
+}
+#sessions-dialog p { margin: 8px 0 0 }
+.session-heading { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+#sessions-title { font-size: 18px }
+#sessions-unit, #session-count, #session-time { color: var(--muted); font-size: 12px }
+#sessions-dialog button { font-size: 13px; padding-inline: 12px; min-height: 36px }
+#sessions-dialog #session-close {
+  margin-left: auto; min-width: 32px; min-height: 32px; padding: 0;
+  border: none; box-shadow: none; font-size: 16px; color: var(--muted);
+}
+#sessions-dialog label { font-weight: 600 }
+#sessions-dialog select, #session-name, #session-import-name {
+  width: 100%; min-width: 0; min-height: 36px; padding: 6px 9px; border-radius: 6px;
+  font: inherit; background: white; text-align: left; border: 1px solid #c8d3e2;
+}
+#session-form, #session-import-form, #session-options, #session-actions {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; margin-top: 16px;
+}
+#sessions-dialog form label, #session-options label { grid-column: 1 / -1 }
+#session-save, #session-update, #session-import, #session-export { color: var(--blue) }
+#session-delete { color: #a32921 }
+#sessions-dialog section { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px }
+#session-count { margin-left: auto }
+#session-actions { grid-template-columns: minmax(0, 1fr) auto auto; margin-top: 6px }
+#session-options { grid-template-columns: minmax(0, 1fr) auto auto }
+#session-import-form { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--border); padding-top: 16px }
+#session-import-form[hidden], #session-form[hidden] { display: none }
+#session-import-form h3 { margin: 0; font-size: 15px }
+#session-import-points { margin: 0; padding-left: 18px; max-height: 160px; overflow-y: auto }
+#session-import-points:empty { display: none }
+#session-import-actions { display: flex; justify-content: flex-end; gap: 8px }
+#session-import-note { font-size: 12px }
+#session-summary, #session-import-summary {
+  margin-top: 10px; display: grid; gap: 4px; padding: 12px 14px; background: #f3f6fc;
+  border: 1px solid #dce4f3; border-radius: 8px; color: #234178;
+}
+#session-forces, #session-import-forces { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px }
+#session-forces:empty, #session-import-forces:empty { display: none }
+#session-forces code, #session-import-forces code {
+  min-width: 0; padding: 3px 6px; color: #805017; font: 12px/1.45 var(--mono);
+  background: #fff7df; border: 1px solid #f1ddaf; border-radius: 5px;
+}
+#session-note { font-size: 12px }
+#sessions-dialog .session-warning, #session-error, #session-status { padding: 9px 12px; border-radius: 6px }
+#sessions-dialog .session-warning { background: #fff7df; color: #805017 }
+#session-error { background: #ffefef; color: #97221c }
+#session-status { background: #e2f7ef; color: #08644e }
+@media (max-width: 480px) {
+  #sessions-dialog { padding: 12px 14px 16px }
+  #sessions-dialog select, #session-name, #session-import-name { font-size: 16px }
+  #session-actions { grid-template-columns: 1fr 1fr }
+  #session-list { grid-column: 1 / -1 }
+  #session-options { grid-template-columns: 1fr 1fr }
+  #session-mode { grid-column: 1 / -1 }
+  #session-options button { margin-top: 3px }
+  #session-summary { padding: 10px }
+}

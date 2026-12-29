@@ -25,13 +25,37 @@ Wildcat Dam models a reservoir with three release doors. Water flows in at the s
 
 ## Getting Started
 
-### Dependencies
+### Cloudflare Worker
+
+Run the browser HMI and create independent Modbus/TCP scenarios with Node.js 24+ and npm.
+
+```bash
+cd worker
+npm ci
+npm run dev
+```
+
+Open [the HMI](http://127.0.0.1:8787) and select **New scenario** or **Duplicate**. Pick a dam, cold room or bottling line, configure its starting conditions and save it under a free Modbus unit ID. Custom scenarios start paused and persist across restarts. Everyone with access to this lab shares the same library.
+
+To watch a PLC run, select **Cold storage** (unit 4) and open **PLC Studio**. Pin variables, pause the simulation and select **Step** to see the next scan beside the Structured Text source. Switch to **Ladder logic** for a starter diagram, then **Save a copy** and **Create scenario**. Reopen Studio and [follow the timer and power flow](worker/README.md#plc-studio) as you step through the copy. Both languages run on ZPLC WebAssembly at one scan per simulated second. This is a virtual lab without real-time guarantees.
+
+To [debug a saved program](worker/README.md#breakpoints-and-variable-forces), click the circle beside an executable line or rung. Shift-click it to [combine conditions](worker/README.md#combine-conditions-with-and-and-or) such as `enabled = TRUE AND (temperature > setpoint OR door_open = TRUE)`. In **Variables**, choose **Break** to pause on a change and see the old and new values, or **Force** to hold a value. Use **Next line** or **Next rung** to inspect the scan. Breakpoints, watchpoints and forces affect everyone on that unit and survive closing Studio. Clear them when finished.
+
+Use **PLC Studio → Sessions** to [save a debugging session](worker/README.md#save-and-restore-debug-sessions). Restore your breakpoints, pinned variables, watchpoints and forces on the current scan, or return to the exact saved point in the simulation. Both options pause the shared unit. [Export a session](worker/README.md#share-debug-sessions) to share it with someone running the same program.
+
+A Modbus client can reach the same simulations at `127.0.0.1:5020`. Leave that port free when starting the Worker. The five built-in examples occupy unit IDs 1–5. Unit 1 uses the original dam map from `config.yaml` and works with the Python HMI.
+
+See the [Worker guide](worker/README.md) to add scenarios, run the integration tests, or set up Cloudflare Spectrum for TCP ingress. Local development needs no Cloudflare account.
+
+### Python simulator
+
+#### Dependencies
 
 * Python 3.12+
 * matplotlib, pymodbus, PyYAML, tornado (see `requirements.txt`)
 * Tkinter for the desktop HMI window ([Installation - TkDocs](https://tkdocs.com/tutorial/install.html))
 
-### Installation
+#### Installation
 
 ```bash
 git clone https://github.com/mitre/wildcatdam.git
