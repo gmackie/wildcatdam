@@ -10,7 +10,8 @@
     "check": "tsc --noEmit",
     "build:zplc": "node scripts/build-zplc.mjs",
     "test": "node --test test/*.test.ts",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy --env=\"\"",
+    "deploy:demo": "wrangler deploy --env demo"
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.4",

@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import config from "../../config.yaml";
 import definitions from "../scenarios.yaml";
 import zplcModule from "../vendor/zplc/runtime.wasm";
+import { listed, refuse, type AccessEnv } from "./access.ts";
 import { createZplc } from "./zplc.ts";
 import { debugStatus, type DebugCommand } from "./debugger.ts";
 import { DebugSessions, type Saved as SavedSession, type SessionCommand } from "./sessions.ts";
@@ -13,9 +14,8 @@ import {
   type Definition, type Scenario, type Simulation,
 } from "./scenarios.ts";
 
-interface Env {
+interface Env extends AccessEnv {
   PLCS: DurableObjectNamespace<SimulatedPLC>;
-  CLIENT_IPS: string;
   ASSETS: Fetcher;
 }
 
@@ -268,10 +268,6 @@ export class SimulatedPLC extends DurableObject<Env> {
   }
 }
 
-function allowed(env: Env, ip?: string | null) {
-  return !!ip && env.CLIENT_IPS.split(",").some(entry => entry.trim() === ip);
-}
-
 function validCommand(input: unknown, scenario: Scenario): input is Command {
   if (!input || typeof input !== "object") return false;
   const { action, table, addr, value } = input as Record<string, unknown>;
@@ -389,7 +385,7 @@ export default {
   async connect(socket: Socket, env: Env) {
     const { remoteAddress } = await socket.opened;
     const ip = remoteAddress?.match(/^(?:\[([^\]]+)\]|([^:]+)):\d+$/);
-    if (socket.protocol !== "tcp" || !allowed(env, ip?.[1] ?? ip?.[2])) return;
+    if (socket.protocol !== "tcp" || !listed(env, ip?.[1] ?? ip?.[2])) return;
     await serveModbus(socket, async (unit, pdu) => {
       if (unit < 1 || unit > 247) return exception(pdu[0], 0x0b);
       return plc(env, unit).transact(unit, pdu);
@@ -397,7 +393,8 @@ export default {
   },
 
   async fetch(request: Request, env: Env) {
-    if (!allowed(env, request.headers.get("CF-Connecting-IP"))) return new Response("Forbidden", { status: 403 });
+    const refusal = await refuse(request, env);
+    if (refusal) return refusal;
     const url = new URL(request.url);
     return url.pathname.startsWith("/api/") ? api(request, env, url) : env.ASSETS.fetch(request);
   },
