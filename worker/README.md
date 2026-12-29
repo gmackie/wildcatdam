@@ -316,9 +316,20 @@ Local development uses Cloudflare's [inbound TCP handler](https://developers.clo
 1. Review the Worker name and `CLIENT_IPS` in [wrangler.jsonc](wrangler.jsonc). Both protocols default to loopback access only. For a deployment, specify the lab's exact client egress IPs as a comma-separated list. The Worker compares the TCP peer IP from Spectrum and the HTTP `CF-Connecting-IP` header against that list. Missing or unlisted addresses are denied. All allowed clients can operate all units. Plain Modbus/TCP provides no authentication or encryption. Keep this simulator isolated from operational systems.
 2. In this directory, use `npm run deploy -- --dry-run` to check the bundle. Once authenticated with Wrangler, `npm run deploy` installs the Worker, assets and Durable Object migration. The checked-in configuration disables workers.dev and preview URLs.
 3. For the HMI and API, configure a separate HTTPS custom domain or route on the Worker. Protect it with Cloudflare Access where appropriate. An HTTP route does not expose the TCP handler.
-4. For TCP, create a Spectrum TCP application with the deployed Worker as origin. Choose a hostname and one edge port such as 5020. Use pass-through for plain Modbus bytes, with edge TLS termination off. The `connect` entry in Wrangler configures only the local development listener.
+4. To admit visitors from any address, set a shared password with `wrangler secret put DEMO_PASSWORD`. Browsers then prompt for it and accept any username. Addresses in `CLIENT_IPS` skip the prompt. Everyone with the password can edit, reset and delete the shared custom scenarios. The password protects the HMI and API only. TCP clients must still be listed in `CLIENT_IPS`.
+5. For TCP, create a Spectrum TCP application with the deployed Worker as origin. Choose a hostname and one edge port such as 5020. Use pass-through for plain Modbus bytes, with edge TLS termination off. The `connect` entry in Wrangler configures only the local development listener.
 
 Each TCP request uses a Durable Object RPC. Long-lived clients should reconnect when a socket closes, including at [Worker invocation limits](https://developers.cloudflare.com/workers/platform/limits/#subrequests). A continuously viewed unit normally checkpoints once per second, plus control changes. Review [Durable Objects usage and pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) before running many units continuously.
+
+### Demo site
+
+The `demo` environment in [wrangler.jsonc](wrangler.jsonc) serves the HMI and API at [plc.gmac.io](https://plc.gmac.io). It has its own Worker and storage. It uses a Worker route on the zone's proxied wildcard DNS record, so there is no separate DNS record to create. No client IPs are listed, so every visitor needs the password. The site has no Modbus/TCP endpoint because Spectrum needs a paid plan for the zone. Run the Worker locally to connect a Modbus client.
+
+```bash
+export CLOUDFLARE_ACCOUNT_ID=… # The account that owns the zone
+npx wrangler secret put DEMO_PASSWORD --env demo
+npm run deploy:demo
+```
 
 ## Verify
 

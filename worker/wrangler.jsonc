@@ -13,5 +13,19 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SimulatedPLC"] }],
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
-  "rules": [{ "type": "Text", "globs": ["**/*.yaml"], "fallthrough": true }]
+  "rules": [{ "type": "Text", "globs": ["**/*.yaml"], "fallthrough": true }],
+  // The public demo. Visitors need the DEMO_PASSWORD secret. See README.md.
+  "env": {
+    "demo": {
+      "name": "wildcat-dam-demo",
+      // A route uses the zone's proxied wildcard DNS record. The zone has no
+      // Workers custom domains left.
+      "routes": [{ "pattern": "plc.gmac.io/*", "zone_name": "gmac.io" }],
+      "connect": [],
+      "vars": { "CLIENT_IPS": "" },
+      "durable_objects": {
+        "bindings": [{ "name": "PLCS", "class_name": "SimulatedPLC" }]
+      }
+    }
+  }
 }
